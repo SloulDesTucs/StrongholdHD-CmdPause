@@ -1,21 +1,16 @@
-# Building from source
+# Contributing
 
-On Windows with Windows PowerShell 5.1 and .NET Framework 4.x, run:
+Build on Windows with Windows PowerShell and .NET Framework 4.x.
+Run `powershell -NoProfile -File .\support\Build.ps1` from the repository root.
 
-```powershell
-powershell.exe -NoProfile -File .\support\Build.ps1
-```
+The build produces the launcher and `support/Hotkeys.exe`. Run the launcher
+against a legally obtained Stronghold HD installation. Use a backed-up save
+when checking pause, orders, placement, reports and resume behavior.
 
-The build creates the launcher at the repository root and Hotkeys.exe in support.
-Keep the support directory beside the launcher. GitHub Actions builds and packages
-both executables without needing a copy of the game. Gameplay testing requires a
-legally obtained supported Stronghold HD installation.
+Keep game files and personal hotkey profiles out of commits. When adding a
+supported executable, document its code fingerprint and the original bytes at
+each patch site. Preserve the license notices.
 
-## Future code signing
-
-The Windows build workflow produces an unsigned artifact from repository source.
-Before applying to SignPath Foundation, verify the public repository, successful
-builds, ownership and current eligibility requirements. Configure the signing
-policy and integration only after approval. Both executable files should be
-covered by the signing policy; the final package should contain signed outputs.
-No signing credentials are included and no signing service is configured.
+GitHub Actions builds a downloadable ZIP on each push and pull request. The
+workflow does not sign executables. A future signing integration can sign the
+two built executables before packaging them for a release.

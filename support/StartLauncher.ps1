@@ -10,3 +10,4 @@ try {
         [System.Windows.Forms.MessageBoxIcon]::Error
     ) | Out-Null
 }
+

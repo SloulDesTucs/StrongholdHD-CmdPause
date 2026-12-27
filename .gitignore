@@ -1,5 +1,7 @@
 *.exe
-*.dll
 *.pdb
 *.zip
-/dist/
+bin/
+obj/
+dist/
+.vs/
