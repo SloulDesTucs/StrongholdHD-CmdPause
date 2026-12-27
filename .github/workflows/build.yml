@@ -1,6 +1,10 @@
 name: Build
 on:
   push:
+    tags:
+      - with-changelog
+    branches:
+      - '**'
   pull_request:
   workflow_dispatch:
 permissions:
@@ -19,7 +23,7 @@ jobs:
         shell: powershell
         run: |
           New-Item -ItemType Directory -Path dist\support -Force | Out-Null
-          Copy-Item -LiteralPath 'StrongholdHD - CmdPause.exe', 'README.txt', 'LICENSE' -Destination dist
+          Copy-Item -LiteralPath 'StrongholdHD - CmdPause.exe', 'README.txt', 'CHANGELOG.txt', 'LICENSE' -Destination dist
           Copy-Item -Path 'support\*' -Destination dist\support -Recurse
           Compress-Archive -Path 'dist\*' -DestinationPath 'StrongholdHD-CmdPause.zip'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -29,7 +33,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name == 'push' && github.ref == 'refs/tags/with-changelog'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -37,16 +41,13 @@ jobs:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: StrongholdHD-CmdPause
-      - name: Publish the first release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          BUILD_COMMIT: ${{ github.sha }}
         run: |
-          published=$(gh release list --limit 100 --json tagName --jq 'any(.[]; .tagName == "release")')
-          if [ "$published" = "false" ]; then
-            gh release create release StrongholdHD-CmdPause.zip \
-              --target "$BUILD_COMMIT" \
-              --title 'StrongholdHD - CmdPause' \
-              --notes 'Extract the ZIP and open StrongholdHD - CmdPause.exe. See README.txt for installation, controls and compatibility. This build is unsigned.'
-          fi
+          gh release create "$GITHUB_REF_NAME" StrongholdHD-CmdPause.zip \
+            --verify-tag \
+            --latest \
+            --title 'StrongholdHD - CmdPause' \
+            --notes 'Includes CHANGELOG.txt. Extract the ZIP and open StrongholdHD - CmdPause.exe. This build is unsigned.'

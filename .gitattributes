@@ -3,3 +3,4 @@
 *.cs text eol=crlf
 *.exe binary
 README.txt -text
+CHANGELOG.txt -text
