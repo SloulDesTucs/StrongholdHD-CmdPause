@@ -1,0 +1,39 @@
+{
+  "name": "StrongholdHD - CmdPause",
+  "author": "Sloul Des Tucs",
+  "exe": "Stronghold.exe",
+  "textSha256": "20C92A79B12E6D1016579695DFE35731D716A9FB20BFA9D752475D3BF347B5E4",
+  "fileSha256": "832429eedf89bc690e7ab3358bb72d654a26b46e9124c9cee176b400ca9a9715",
+  "patches": [
+    {
+      "va": "0x42d9a4",
+      "expected": "0f8557280000",
+      "purpose": "Command input"
+    },
+    {
+      "va": "0x43a61a",
+      "expected": "0f853e020000",
+      "purpose": "UI command dispatch"
+    },
+    {
+      "va": "0x43ae84",
+      "expected": "0f859a020000",
+      "purpose": "Reports"
+    },
+    {
+      "va": "0x43b194",
+      "expected": "0f85cd110000",
+      "purpose": "Placement tools"
+    },
+    {
+      "va": "0x455186",
+      "expected": "75f1",
+      "purpose": "Unit selection / orders"
+    },
+    {
+      "va": "0x455851",
+      "expected": "7545",
+      "purpose": "Contextual unit orders"
+    }
+  ]
+}
